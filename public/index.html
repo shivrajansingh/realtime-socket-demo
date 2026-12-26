@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Realtime Socket Demo</title>
+  <meta
+    name="description"
+    content="Realtime Socket Demo: a Socket.IO playground with live chat, server commands, click events, and a standalone in-browser demo mode."
+  />
+  <meta name="theme-color" content="#070b18" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="site-header">
+      <div class="brand">
+        <img class="brand-mark" src="./favicon.svg" alt="" width="44" height="44" />
+        <div>
+          <h1>Realtime Socket Demo</h1>
+          <p class="tagline">
+            Live chat, server commands, and click events over Socket.IO, or a standalone demo that runs entirely in your
+            browser.
+          </p>
+        </div>
+      </div>
+      <div class="status" id="status" data-state="connecting" role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="status-text">Connecting…</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel chat-panel" aria-labelledby="chat-heading">
+        <div class="panel-head">
+          <h2 id="chat-heading">Chat feed</h2>
+          <span class="panel-note" id="chat-mode-note"></span>
+        </div>
+        <ol class="feed" id="feed" aria-live="polite" aria-relevant="additions"></ol>
+        <form class="composer" id="chat-form" autocomplete="off">
+          <label class="sr-only" for="name-input">Display name</label>
+          <input
+            id="name-input"
+            name="name"
+            type="text"
+            maxlength="32"
+            placeholder="Alex Morgan (optional)"
+            autocomplete="off"
+          />
+          <label class="sr-only" for="message-input">Message</label>
+          <input
+            id="message-input"
+            name="message"
+            type="text"
+            maxlength="500"
+            placeholder="Write a message…"
+            required
+          />
+          <button type="submit" class="btn btn-primary">Send</button>
+        </form>
+      </section>
+
+      <aside class="side">
+        <section class="panel" aria-labelledby="events-heading">
+          <div class="panel-head">
+            <h2 id="events-heading">Test events</h2>
+          </div>
+          <p class="hint">
+            Emit a one-off <code>onclick</code> event and wait for the server's <code>message</code> reply.
+          </p>
+          <button type="button" class="btn btn-secondary" id="ping-button">Ping server</button>
+        </section>
+
+        <section class="panel" aria-labelledby="command-heading">
+          <div class="panel-head">
+            <h2 id="command-heading">Command console</h2>
+          </div>
+          <p class="hint">
+            Commands run on the server in live mode and are simulated locally in demo mode.
+          </p>
+          <div class="chips" id="command-chips" aria-label="Quick commands">
+            <button type="button" class="chip" data-command="help">help</button>
+            <button type="button" class="chip" data-command="help history">help history</button>
+            <button type="button" class="chip" data-command="history">history</button>
+            <button type="button" class="chip" data-command="history -c">history -c</button>
+            <button type="button" class="chip" data-command="ping">ping</button>
+            <button type="button" class="chip" data-command="clear">clear</button>
+          </div>
+          <form class="composer composer-command" id="command-form" autocomplete="off">
+            <label class="sr-only" for="command-input">Command</label>
+            <input
+              id="command-input"
+              name="command"
+              type="text"
+              maxlength="120"
+              placeholder="help"
+              autocomplete="off"
+              required
+            />
+            <button type="submit" class="btn btn-secondary">Run</button>
+          </form>
+        </section>
+
+        <section class="panel" aria-labelledby="about-heading">
+          <div class="panel-head">
+            <h2 id="about-heading">How this demo works</h2>
+          </div>
+          <ul class="facts">
+            <li>
+              <strong>Demo mode</strong> runs entirely in your browser with example messages and a simulated echo reply.
+              No server, account, or secrets required.
+            </li>
+            <li>
+              <strong>Live mode</strong> connects to the bundled Node.js + Socket.IO server and broadcasts messages to
+              every connected client.
+            </li>
+            <li>Open a second browser tab in live mode to watch messages arrive in real time.</li>
+          </ul>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <span>Realtime Socket Demo</span>
+      <span>Socket.IO · Express · Static demo build</span>
+    </footer>
+  </div>
+
+  <script src="./config.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

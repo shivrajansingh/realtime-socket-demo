@@ -1,0 +1,24 @@
+{
+  "name": "realtime-socket-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A Socket.IO realtime demo with live chat, server commands, click events, and a standalone in-browser demo mode.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.12.0"
+  },
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js",
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "check": "node --check app.js && node --check server/index.js && node --check server/load-env.js && node --check scripts/build.mjs && node --check public/app.js && node --check public/shared/commands.js && node --check public/shared/demo.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.1"
+  }
+}
